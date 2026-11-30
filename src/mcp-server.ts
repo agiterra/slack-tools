@@ -117,7 +117,7 @@ mcp.setRequestHandler(ListToolsRequestSchema, async () => ({
           channel: { type: "string", description: "Channel id, user id (DM), or channel name." },
           text: { type: "string", description: "Message text (fallback when blocks are used)." },
           thread_ts: { type: "string", description: "Optional parent message ts to reply into." },
-          blocks: { type: "array", description: "Optional Block Kit blocks." },
+          blocks: { type: "array", items: { type: "object" }, description: "Optional Block Kit blocks." },
           bot_token: { type: "string", description: "Slack bot token; defaults to SLACK_BOT_TOKEN env." },
           workspace: { type: "string", description: "Workspace label (as registered, e.g. 'mivid-studios'): selects SLACK_BOT_TOKEN_<LABEL>. Omit for the default workspace." },
         },
